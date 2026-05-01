@@ -1,0 +1,10 @@
+# Ignore everything at the repo root by default
+/*
+
+# Then allow only the files/folders we want to track
+!.gitignore
+!logs/
+!viz/
+!main_A.py
+!main_B.py
+!visualize_B.py
