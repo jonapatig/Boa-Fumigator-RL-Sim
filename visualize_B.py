@@ -1,7 +1,7 @@
 """
-Visualize the trained v5 fumigator agent's spatial inputs and CNN feature maps.
+Visualize the trained main_B fumigator agent's spatial inputs and CNN feature maps.
 
-Loads `ppo_fumigator_finalfinalfinal_tier1_19400000_steps`, runs one episode,
+Loads `ppo_fumigator_finalfinalfinal_tier1_19300000_steps`, runs one episode,
 and saves PNGs for sampled timesteps showing:
   - floor_grid + robot_grid (the model's two spatial inputs)
   - the 32 feature maps from each of the 3 conv layers (post-ReLU)
@@ -19,16 +19,16 @@ from matplotlib.colors import Normalize
 
 
 # ---- Config ----
-V5_FILE = "main_obstacles5(finalfinalfinal).py"
-CHECKPOINT = "./logs/checkpoints_finalfinalfinal_tier1/ppo_fumigator_finalfinalfinal_tier1_19400000_steps"
+B_FILE = "main_B.py"
+CHECKPOINT = "./logs/checkpoints_final_B/ppo_fumigator_finalfinalfinal_tier1_19300000_steps"
 OUT_DIR = Path("./viz")
 SAMPLE_FRACTIONS = [0.0, 0.25, 0.5, 0.75, 1.0]   # which timesteps to snapshot
 MAX_EPISODE_STEPS = 250                            # cap so things stay fast
 
 
-def import_v5():
-    """Import the v5 module despite its parens-in-filename."""
-    spec = importlib.util.spec_from_file_location("v5", V5_FILE)
+def import_B():
+    """Import the main_B module despite its parens-in-filename."""
+    spec = importlib.util.spec_from_file_location("B", B_FILE)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -46,7 +46,7 @@ def run_episode(env, model, max_steps):
     feat_history = []
 
     # Hooks capture the post-ReLU activations of each conv block.
-    # CNN layout (from v5): Conv2d, ReLU, Conv2d, ReLU, Conv2d, ReLU, Flatten
+    # CNN layout (from B): Conv2d, ReLU, Conv2d, ReLU, Conv2d, ReLU, Flatten
     cnn = model.policy.features_extractor.cnn
     captured = {}
 
@@ -142,13 +142,13 @@ def plot_feature_maps(feats, layer_name, t, out_path):
 def main():
     OUT_DIR.mkdir(exist_ok=True)
 
-    print(f"Importing v5 from {V5_FILE} ...")
-    v5 = import_v5()
+    print(f"Importing B from {B_FILE} ...")
+    B = import_B()
 
     print("Building env + loading model ...")
-    env = v5.GridWorld()
+    env = B.GridWorld()
     policy_kwargs = dict(
-        features_extractor_class=v5.GridCNNExtractor,
+        features_extractor_class=B.GridCNNExtractor,
         features_extractor_kwargs=dict(features_dim=256),
         net_arch=dict(pi=[256, 256], vf=[256, 256]),
     )

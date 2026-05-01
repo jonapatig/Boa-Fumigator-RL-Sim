@@ -20,8 +20,8 @@ TRAINING = False
 CONTINUE_TRAINING = False
 # ================
 # ================
-checkpoint_path = "./logs/checkpoints_finalfinal_v2/ppo_fumigator_finalfinal_v2_17400000_steps" # Best version
-vecnormalize_path = "./logs/checkpoints_finalfinal_v2/ppo_fumigator_finalfinal_v2_vecnormalize_17400000_steps.pkl" # Best version
+checkpoint_path = "./logs/checkpoints_final_A/ppo_fumigator_finalfinal_v2_17400000_steps" # Best version
+vecnormalize_path = "./logs/checkpoints_final_A/ppo_fumigator_finalfinal_v2_vecnormalize_17400000_steps.pkl" # Best version
 
 # --- Constants ---
 WINDOW_WIDTH, WINDOW_HEIGHT = 800, 800
